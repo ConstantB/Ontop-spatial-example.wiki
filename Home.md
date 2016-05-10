@@ -19,3 +19,7 @@ Ontop supports both .obda and R2RML mappings. We will show how one can write geo
     source          select  gid, type, geom, name from landuse
 
 In the mapping provided above, we want to map the columns _gid_, _type_, _geom_ and _name_ from the table _landuse_. The column geom contains geometries in a binary format, the Well Known Binary (WKB) format. These geometries will be mapped to the respective GeoSPARQL-compliant literals as specified by the GeoSPARQL vocabulary, i.e., literals of the datatype geosparql:wktLiteral. WKT and GML are the two standard text serializations of geometries specified by the OGC. GeoSPARQL incorporates these standards by defining the respective _geosparql:wktLiteral_ and _geosparql:gmlLiteral_ datatypes in the GeoSPARQL vocabulary component. Ontop-spatial currently maps geometries that are stored in WKB format to the respective literals of the geosparql:wktLiteral datatype, as shown in the example mapping. 
+
+The R2RML notation of the mapping described above is as follows: 
+
+![Example of geospatial R2RML mappings](https://github.com/ConstantB/Ontop-spatial-example/blob/master/pics/lgd-bremen-ex.png)
