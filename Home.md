@@ -25,6 +25,8 @@ The R2RML notation of the mapping described above is as follows:
 ![Example of geospatial R2RML mappings](https://github.com/ConstantB/Ontop-spatial-example/blob/master/pics/lgd-bremen-ex.png)
 
 #Posing GeoSPARQL queries 
+Now we are ready to query our database using the OGC standard GeoSPARQL, a geospatial extension of the query language SPARQL. For example, let us suppose that we want to retrieve roads that intersect with ports and project also the geometry and the type of these roads. Such a query would be expressed in GeoSPARQL as follows:
+
 			select distinct ?roadtype ?geo1
 				where { 
 				?x lgd:landUse lgd:port .
@@ -41,3 +43,5 @@ The query described above is a GeoSPARQL query that retrieves ports whose geomet
 				?x1 geo:sfIntersects ?x .
 				?x1 lgd:roadType ?roadtype .
 				?x1 geo:sfIntersects ?x .}
+
+The query described above uses the triple pattern ?x1 geo:sfIntersects ?x instead of using the respective filter function that is described above. Internally, this query and the previous one get translated into the same SQL query that gets evaluated in the DBMS, as Ontop-spatial implements the query rewrite extension, transforming qualitative geospatial queries (like this one) into their quantitative alternatives (like the previous one). Please note though, that the mapping file **must not be changed** in either of the two versions of the query.  
