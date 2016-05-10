@@ -23,3 +23,12 @@ In the mapping provided above, we want to map the columns _gid_, _type_, _geom_ 
 The R2RML notation of the mapping described above is as follows: 
 
 ![Example of geospatial R2RML mappings](https://github.com/ConstantB/Ontop-spatial-example/blob/master/pics/lgd-bremen-ex.png)
+
+#Posing GeoSPARQL queries 
+			select distinct ?roadtype ?geo1
+				where { 
+				?x lgd:landUse lgd:port .
+				?x geo:asWKT ?geo .
+				?x1 geo:asWKT ?geo1 .
+				?x1 lgd:roadType ?roadtype .
+				FILTER(<http://www.opengis.net/def/function/geosparql/sfIntersects>(?geo,?geo1))}
