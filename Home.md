@@ -32,3 +32,12 @@ The R2RML notation of the mapping described above is as follows:
 				?x1 geo:asWKT ?geo1 .
 				?x1 lgd:roadType ?roadtype .
 				FILTER(<http://www.opengis.net/def/function/geosparql/sfIntersects>(?geo,?geo1))}
+
+The query described above is a GeoSPARQL query that retrieves ports whose geometries intersect with the geometries of roads and projects the geometries and the types of these roads. Please pay attention to the use of the respective triple patterns that retrieve the geometries in order to be used as arguments in the GeoSPARQL filter function that checks if the topology relation "sf-intersects" holds between these geometries. Another way to express this query is the following:
+
+			select distinct ?roadtype ?geo1
+				where { 
+				?x lgd:landUse lgd:port .
+				?x1 geo:sfIntersects ?x .
+				?x1 lgd:roadType ?roadtype .
+				?x1 geo:sfIntersects ?x .}
