@@ -1,0 +1,21 @@
+Ontop-spatial example 
+
+In this page we provide an example on how one can write geospatial mappings and pose GeoSPARQL queries in ontop-spatial. 
+
+As an example, database, we assume the database creating from importing the OpenStreatMap (OSM) shapefiles of Bremen,as explained here: 
+
+#Creating the example database 
+
+Please note that a geospatial database is needed in order to exploit the geospatial features of ontop-spatial. In this example we assume a PostGIS database. The SQL dump file located in this repository (lgd-bremen.sql) can be imported to your PostGIS database using the following command: 
+
+`(sudo -u postgres) psql -d <_databasename_> -f <path-to>lgd-bremen.sql`
+
+#Creating the Mappings 
+
+Ontop supports both .obda and R2RML mappings. We will show how one can write geospatial mappings in both of these notations (See lgd-bremen.obda and lgd-bremen.ttl mapping files in the repository). An extract from lgd-bremen.obda is provided as follows:
+
+    mappingId       lgd_landuse
+    target          lgd:{gid}  lgd:landUse lgd:{type} . lgd:{gid}  lgd:hasName {name} . lgd:{gid} geo:asWKT {geom}^^geo:wktLiteral . 
+    source          select  gid, type, geom, name from landuse
+
+In the mapping provided above, we want to map the columns _gid_, _type_, _geom_ and _name_ from the table _landuse_. The column geom contains geometries in a binary format, the Well Known Binary (WKB) format. These geometries will be mapped to the respective GeoSPARQL-compliant literals as specified by the GeoSPARQL vocabulary, i.e., literals of the datatype geosparql:wktLiteral. WKT and GML are the two standard text serializations of geometries specified by the OGC. GeoSPARQL incorporates these standards by defining the respective _geosparql:wktLiteral_ and _geosparql:gmlLiteral_ datatypes in the GeoSPARQL vocabulary component. Ontop-spatial currently maps geometries that are stored in WKB format to the respective literals of the geosparql:wktLiteral datatype, as shown in the example mapping. 
