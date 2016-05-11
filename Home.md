@@ -2,7 +2,7 @@ Ontop-spatial example
 
 In this page we provide an example on how one can write geospatial mappings and pose GeoSPARQL queries in ontop-spatial. 
 
-As an example, database, we assume the database creating from importing the OpenStreatMap (OSM) shapefiles of Bremen,as explained here: 
+As an example database, we assume the database creating from importing the OpenStreatMap (OSM) shapefiles of Bremen,as explained [here](https://github.com/ConstantB/ontop-spatial/wiki/Shapefiles)
 
 #Creating the example database 
 
