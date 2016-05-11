@@ -1,4 +1,4 @@
-Ontop-spatial example 
+# Using Ontop-spatial
 
 In this page we provide an example on how one can write geospatial mappings and pose GeoSPARQL queries in ontop-spatial. 
 
